@@ -1015,3 +1015,32 @@ html[data-theme="dark"] .accordion article.open button .faq-question {
 html[data-theme="dark"] .accordion article.open .faq-plus {
     transform: rotate(45deg) !important;
 }
+
+html[data-theme="dark"] .videos-section {
+    background: #08151d;
+}
+
+html[data-theme="dark"] .video-card {
+    background: #10212b;
+    border-color: #263b48;
+}
+
+html[data-theme="dark"] .video-card h3,
+html[data-theme="dark"] .video-placeholder strong {
+    color: #eef6fb;
+}
+
+html[data-theme="dark"] .video-tag {
+    background: #163142;
+    color: #7cccf5;
+}
+
+html[data-theme="dark"] .video-frame {
+    background: #0d1d27;
+    border-color: #263b48;
+}
+
+html[data-theme="dark"] .video-placeholder-icon {
+    background: #132836;
+    border-color: #294452;
+}
