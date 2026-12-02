@@ -420,3 +420,87 @@ html[data-theme="dark"] .site-header .theme-sun {
         color: #ffffff;
     }
 }
+
+/* Download selector: light and dark theme. */
+.download-dialog {
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    overflow: auto;
+    margin: auto;
+    padding: clamp(20px, 5vw, 30px);
+    border: 1px solid var(--line, #d6e1e8);
+    border-radius: 22px;
+    background: var(--white, #fff);
+    color: var(--ink, #102433);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    font-family: inherit;
+}
+.download-dialog::backdrop {
+    background: rgba(0,0,0,.65);
+    backdrop-filter: blur(5px);
+}
+.download-dialog h2 {
+    color: var(--blue, #024e82);
+    font-size: clamp(1.3rem, 5vw, 1.55rem);
+    margin: 0 0 10px;
+    line-height: 1.2;
+}
+.download-dialog p {
+    margin: 0;
+    color: var(--muted, #526879);
+}
+.download-options {
+    display: grid;
+    gap: 12px;
+    margin: 22px 0 16px;
+}
+.download-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    padding: 16px 14px;
+    border: 2px solid var(--line, #d6e1e8);
+    border-radius: 14px;
+    background: var(--bg, #f7fafc);
+    color: var(--ink, #102433);
+    text-decoration: none;
+    transition: border-color .2s, transform .2s;
+}
+.download-option:hover, .download-option:focus-visible {
+    border-color: var(--orange, #ee7d16);
+    transform: translateY(-2px);
+}
+.download-option .download-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--white, #fff);
+    color: var(--blue, #024e82);
+}
+.download-icon svg { width: 24px; height: 24px; }
+.download-option .download-label { flex: 1; min-width: 0; }
+.download-option strong {
+    display: block;
+    color: var(--blue, #024e82);
+    font-size: 1.04rem;
+}
+.download-option small { display: block; color: var(--muted, #526879); font-size: .83rem; }
+.download-arrow { color: var(--orange, #ee7d16); font-size: 1.3rem; font-weight: 800; }
+.download-dialog .download-note { font-size: .8rem; line-height: 1.5; margin-bottom: 18px; }
+.download-close {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: var(--orange, #ee7d16);
+    color: #102433;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}

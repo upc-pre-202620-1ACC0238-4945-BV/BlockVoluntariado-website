@@ -6,6 +6,13 @@ const strings = {
         "t4": "For NGOs",
         "t5": "About us",
         "t6": "Download APP",
+
+        "download.title": "Download BlockVoluntariado",
+        "download.subtitle": "Choose your application version.",
+        "download.flutter": "APK · Android only",
+        "download.note": "Both files are APKs. The Flutter demo cannot be installed on an iPhone.",
+        "download.close": "Close",
+
         "t7": "Become a volunteer",
         "t8": "VOLUNTEERING, ON YOUR TERMS",
         "t9": "Your time can change a story.",
@@ -223,6 +230,7 @@ const strings = {
         "t223": "High",
         "t224": "Steady",
         "t225": "Support",
+
         "nav.opportunities": "Opportunities",
         "nav.how": "How it works",
         "nav.ngo": "For NGOs",
@@ -231,6 +239,7 @@ const strings = {
         "nav.login": "Download APP",
         "nav.volunteer": "Become a volunteer"
     },
+
     es: {
         "t1": "Voluntariados",
         "t2": "Cómo funciona",
@@ -238,6 +247,13 @@ const strings = {
         "t4": "Para ONG",
         "t5": "Nosotros",
         "t6": "Descargar APP",
+
+        "download.title": "Descargar BlockVoluntariado",
+        "download.subtitle": "Selecciona la versión de tu aplicación.",
+        "download.flutter": "APK · Solo para Android",
+        "download.note": "Ambos archivos son APK. La demo Flutter no se puede instalar en un iPhone.",
+        "download.close": "Cerrar",
+
         "t7": "Quiero ser voluntario",
         "t8": "VOLUNTARIADO, PERO A TU RITMO",
         "t9": "Tu tiempo puede cambiar una historia.",
@@ -455,6 +471,7 @@ const strings = {
         "t223": "Alto",
         "t224": "Estable",
         "t225": "Apoyo",
+
         "nav.opportunities": "Voluntariados",
         "nav.how": "Cómo funciona",
         "nav.ngo": "Para ONG",
@@ -465,35 +482,51 @@ const strings = {
     }
 };
 
+// Idioma predeterminado
 let lang = 'en';
 
+// Aplicar traducciones
 function applyLanguage(nextLang) {
     lang = nextLang;
+
     document.documentElement.lang = lang;
+
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const value = strings[lang]?.[el.dataset.i18n];
-        if (value) el.textContent = value;
+
+        if (value) {
+            el.textContent = value;
+        }
     });
+
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.dataset.i18nPlaceholder;
+
         if (key === 'search.placeholder') {
             el.placeholder = lang === 'en'
                 ? 'Search for an opportunity, cause or organization...'
                 : 'Busca una oportunidad, causa u organización...';
         }
     });
+
     document.querySelectorAll('.lang-option').forEach(btn => {
         const active = btn.dataset.lang === lang;
+
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-pressed', String(active));
     });
+
     localStorage.setItem('bv-lang', lang);
 }
 
+// Botones para cambiar idioma
 document.querySelectorAll('.lang-option').forEach(btn => {
-    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.lang);
+    });
 });
 
-// English is the default (en_US); restore Spanish (es_419) only if previously selected.
+// Recuperar el idioma seleccionado anteriormente
 const savedLang = localStorage.getItem('bv-lang');
+
 applyLanguage(savedLang === 'es' ? 'es' : 'en');
