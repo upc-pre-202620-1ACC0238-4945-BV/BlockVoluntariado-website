@@ -1949,3 +1949,56 @@ h2 {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================================
+   VIDEOS DE BLOCKVOLUNTARIADO EN EL FOOTER
+   ========================================================= */
+.footer .footer-videos {
+    background: transparent;
+    padding: 0 0 50px;
+}
+.footer .footer-videos .center-head { margin-bottom: 0; }
+.footer .footer-videos .center-head h2 {
+    color: #ffffff;
+    font-size: clamp(1.65rem, 3.8vw, 2.7rem);
+}
+.footer .footer-videos .center-head p { color: #b5ccda; }
+.footer .footer-videos .eyebrow { color: #ffae66; }
+.footer .footer-videos .video-grid { margin-top: 30px; }
+.footer .footer-videos .video-card {
+    background: #0e2b40;
+    border: 1px solid rgba(124, 187, 222, 0.25);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+.footer .footer-videos .video-card h3 { color: #ffffff; }
+.footer .footer-videos .video-card p { color: #c2d4df; }
+.footer .footer-videos .video-tag {
+    background: rgba(255, 137, 38, 0.14);
+    color: #ffc28b;
+}
+.footer .footer-videos .video-frame {
+    background: #061b29;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.footer .footer-videos .video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.footer .footer-videos .footer-video-link {
+    align-self: flex-start;
+    color: #ffbd7c;
+    font-size: 0.87rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.footer .footer-videos .footer-video-link:hover { color: #ffffff; }
+@media (max-width: 820px) {
+    .footer .footer-videos { padding-bottom: 38px; }
+    .footer .footer-videos .video-card { padding: 16px; }
+}
